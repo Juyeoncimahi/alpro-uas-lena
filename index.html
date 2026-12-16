@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#7bd8f3">
-  <title>ALPRO · Lena Amalia Agustin</title>
-  <meta name="description" content="ALPRO: sistem pantau dan atur pH air aquaponik secara langsung (pH, TDS, ketinggian air). UAS Algoritma dan Pemrograman, Lena Amalia Agustin.">
+  <title>ALPRO · Aquaponik, Sistem Pantau &amp; Atur pH Air</title>
+  <meta name="description" content="ALPRO: sistem pemantauan dan pengaturan pH air aquaponik secara langsung. UAS Algoritma dan Pemrograman, Lena Amalia Agustin.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -17,11 +17,19 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="fish" viewBox="0 0 140 80">
+      <defs>
+        <linearGradient id="fishShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#000" stop-opacity=".30"/>
+          <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+          <stop offset="1" stop-color="#fff" stop-opacity=".28"/>
+        </linearGradient>
+      </defs>
+      <path d="M52 17C60 1 84 3 92 21Z" fill="currentColor" fill-opacity=".8"/>
+      <path d="M60 60C66 74 84 76 92 62Z" fill="currentColor" fill-opacity=".7"/>
       <path d="M8 40C24 12 72 6 104 30L134 10C138 30 138 50 134 70L104 50C72 74 24 68 8 40Z" fill="currentColor"/>
-      <path d="M52 17C60 1 84 3 92 21Z" fill="currentColor" fill-opacity=".72"/>
-      <path d="M60 60C66 74 84 76 92 62Z" fill="currentColor" fill-opacity=".6"/>
-      <path d="M44 26c6 8 6 20 0 28" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M66 30q7 10 0 20M80 30q7 10 0 20" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+      <path d="M8 40C24 12 72 6 104 30L134 10C138 30 138 50 134 70L104 50C72 74 24 68 8 40Z" fill="url(#fishShade)"/>
+      <path d="M44 26c6 8 6 20 0 28" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M66 30q7 10 0 20M80 30q7 10 0 20" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="2" stroke-linecap="round"/>
       <circle cx="26" cy="36" r="4.5" fill="#fff"/><circle cx="25" cy="36" r="2.2" fill="#02243a"/>
     </symbol>
   </defs>
@@ -35,24 +43,25 @@
   <canvas id="bubbles" aria-hidden="true"></canvas>
   <div class="rays" aria-hidden="true"></div>
 
-  <!-- PERMUKAAN -->
+  <!-- 1. PERMUKAAN -->
   <section class="slide snap hero" id="atas">
-    <p class="zone"><span>Zona Permukaan · 0 m</span></p>
-    <h1>ALPRO,<em>Aquaponik, sistem pantau &amp; atur pH air</em></h1>
+    <p class="zone"><span>Zona cahaya · 0 m</span></p>
+    <h1>ALPRO<em>Aquaponik, sistem pantau &amp; atur pH air</em></h1>
     <p class="byline">Lena Amalia Agustin</p>
+    <p class="byline">NIM: 2510910</p>
     <p class="lede">Silakan gulir ke bawah secara perlahan. Setiap kedalaman menampilkan satu bagian dari sistem pemantauan kolam aquaponik ini.</p>
     <p class="small">UAS Algoritma &amp; Pemrograman</p>
+    <p class="small">Dosen Pengampu: Bapak Rangga Gelar Guntara S.Kom., M.Kom.</p>
   </section>
 
-  <!-- 1. pH MONITOR -->
+  <!-- 2. pH MONITOR -->
   <section class="slide snap phslide" id="ph">
-    <p class="zone"><span>Zona Cahaya · 50 m</span></p>
-    <h2>Monitor pH</h2>
+    <p class="zone"><span>Zona cahaya · 50 m</span></p>
+    <h2>Monitor pH air kolam</h2>
     <p class="small">Nilai pH air kolam saat ini</p>
-
     <div class="ph-line">
       <span class="ph-number" id="phBig">–</span>
-      <span class="ph-state" id="phState">Menunggu data</span>
+      <span class="ph-state" id="phState">menunggu data</span>
     </div>
 
     <div class="scale" role="img" aria-label="Skala pH 0 sampai 14">
@@ -68,45 +77,48 @@
     <p class="small" id="updatedAt">Belum ada data.</p>
   </section>
 
-  <!-- 2. KONDISI TERBARU -->
+  <!-- 3. KONDISI TERBARU -->
   <section class="slide snap bubbleslide" id="kondisi">
-    <p class="zone"><span>Zona Senja · 200 m</span></p>
-    <h2>Kondisi Terbaru</h2>
-    <p class="lede">Pembacaan sensor terakhir yang diterima dari alat.</p>
+    <p class="zone"><span>Zona senja · 200 m</span></p>
+    <h2>Kondisi terbaru</h2>
+    <p class="lede">Pembacaan sensor terakhir ditampilkan di dalam gelembung dan diperbarui secara otomatis.</p>
 
     <div class="bubble-field">
-      <div class="bubble" id="b-tds"><span class="b-label">Nutrisi terlarut (TDS)</span><strong class="b-value">–</strong><span class="b-unit">ppm</span><span class="b-note" id="n-tds">Menunggu data</span></div>
-      <div class="bubble" id="b-air"><span class="b-label">Ketinggian air</span><strong class="b-value">–</strong><span class="b-unit">cm</span><span class="b-note" id="n-air">Menunggu data</span></div>
-      <div class="bubble" id="b-status"><span class="b-label">Status sistem</span><strong class="b-value">–</strong><span class="b-unit"></span><span class="b-note" id="n-status">Menunggu data</span></div>
-      <div class="bubble" id="b-suhu" hidden><span class="b-label">Suhu air</span><strong class="b-value">–</strong><span class="b-unit">°C</span><span class="b-note" id="n-suhu">Sensor DS18B20</span></div>
-      <div class="bubble" id="b-waktu"><span class="b-label">Data terakhir</span><strong class="b-value">–</strong><span class="b-unit">yang lalu</span><span class="b-note" id="n-waktu">Menunggu data</span></div>
+      <div class="slot"><div class="bubble" id="read-tds">
+        <p class="r-label">Nutrisi terlarut (TDS)</p><p class="r-value">–</p><p class="r-note">Menunggu data</p></div></div>
+      <div class="slot"><div class="bubble" id="read-air">
+        <p class="r-label">Ketinggian air</p><p class="r-value">–</p><p class="r-note">Menunggu data</p></div></div>
+      <div class="slot"><div class="bubble" id="read-status">
+        <p class="r-label">Status sistem</p><p class="r-value">–</p><p class="r-note">Menunggu data</p></div></div>
+      <div class="slot"><div class="bubble" id="read-waktu">
+        <p class="r-label">Data terakhir masuk</p><p class="r-value">–</p><p class="r-note">Menunggu data</p></div></div>
     </div>
   </section>
 
-  <!-- 3. RIWAYAT DATA -->
+  <!-- 4. RIWAYAT DATA -->
   <section class="slide abyss" id="riwayat">
-    <p class="zone"><span>Zona Gelap · 1000 m</span></p>
-    <h2>Riwayat Data</h2>
-    <p class="lede">Pembacaan terakhir yang tersimpan di database Supabase.</p>
+    <p class="zone"><span>Zona tengah malam · 1000 m</span></p>
+    <h2>Riwayat data</h2>
+    <p class="lede">Perangkat mencatat data secara otomatis. Berikut pembacaan terakhir yang tersimpan di database Supabase.</p>
 
     <div class="chart-wrap"><canvas id="chart"></canvas></div>
     <button class="ping" id="refreshBtn" type="button">Muat ulang data ↻</button>
 
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Waktu</th><th>pH</th><th>TDS</th><th>Air</th><th>Status</th></tr></thead>
-        <tbody id="rows"><tr><td colspan="5" class="empty">Belum ada data.</td></tr></tbody>
+        <thead><tr><th>Waktu (WIB)</th><th>pH</th><th>TDS</th><th>Air</th><th>Status</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="5" class="empty">Belum ada data</td></tr></tbody>
       </table>
     </div>
   </section>
 
-  <!-- 4. ATUR pH -->
+  <!-- 5. ATUR pH -->
   <section class="slide snap treasure-slide" id="atur-ph">
-    <p class="zone"><span>Zona Dalam · 4000 m</span></p>
-    <h2>Atur pH</h2>
-    <p class="lede">Panduan pengaturan pH disesuaikan dengan pembacaan terbaru.</p>
+    <p class="zone"><span>Jurang terdalam · 4000 m</span></p>
+    <h2>Atur pH air</h2>
+    <p class="lede" id="chestHint">Ketuk peti untuk membuka panduan pengaturan pH.</p>
 
-    <button class="chest" id="chest" type="button" aria-expanded="false" aria-controls="treasure" aria-label="Buka atau tutup peti panduan pengaturan pH">
+    <button class="chest" id="chest" type="button" aria-expanded="false" aria-controls="treasure" aria-label="Buka panduan pengaturan pH">
       <svg viewBox="0 0 240 190" aria-hidden="true">
         <defs>
           <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a0602b"/><stop offset="1" stop-color="#5a2f12"/></linearGradient>
@@ -138,24 +150,24 @@
         <div class="treasure-content">
           <div class="advice" id="advice">
             <h3 id="adviceTitle">Menunggu data sensor</h3>
-            <p id="adviceText">Saran akan muncul secara otomatis sesuai pembacaan pH terbaru.</p>
+            <p id="adviceText">Saran akan muncul otomatis sesuai pembacaan pH terbaru.</p>
           </div>
 
           <div class="steps">
             <div>
-              <h4>Apabila pH terlalu rendah (asam)</h4>
+              <h4>Jika pH terlalu rendah (asam)</h4>
               <ol>
-                <li>Ukur ulang untuk memastikan sensor tidak salah membaca.</li>
-                <li>Ganti sebagian air (sekitar 10–20%) dengan air yang telah diendapkan.</li>
-                <li>Tambahkan bahan penyangga basa dalam jumlah kecil, misalnya kalsium karbonat atau kalium bikarbonat.</li>
+                <li>Ukur ulang terlebih dahulu untuk memastikan sensor tidak salah baca.</li>
+                <li>Ganti sebagian air sekitar 10–20% dengan air yang telah diendapkan.</li>
+                <li>Tambahkan buffer basa sedikit demi sedikit, misalnya kalsium karbonat atau kalium bikarbonat.</li>
                 <li>Tunggu beberapa jam, kemudian periksa kembali.</li>
               </ol>
             </div>
             <div>
-              <h4>Apabila pH terlalu tinggi (basa)</h4>
+              <h4>Jika pH terlalu tinggi (basa)</h4>
               <ol>
-                <li>Ukur ulang, lalu periksa apakah terdapat sisa kapur atau bahan basa lain di kolam.</li>
-                <li>Teteskan asam food-grade yang sangat encer, misalnya asam sitrat atau asam fosfat, secara bertahap.</li>
+                <li>Ukur ulang, lalu periksa apakah ada sisa kapur atau bahan basa di dalam kolam.</li>
+                <li>Teteskan asam food-grade yang sangat encer, misalnya asam sitrat atau asam fosfat, secara perlahan.</li>
                 <li>Aduk atau alirkan air agar larutan tercampur merata.</li>
                 <li>Tunggu beberapa jam, kemudian periksa kembali.</li>
               </ol>
@@ -167,67 +179,67 @@
     </div>
   </section>
 
-  <!-- 5. TENTANG ALAT -->
-  <section class="slide midnight" id="alat">
-    <p class="zone"><span>Dasar Kolam · 6000 m</span></p>
-    <h2>Tentang Alat</h2>
-    <p class="lede">Alat ini dibangun di atas mikrokontroler ESP32. Berikut delapan komponen utamanya beserta fungsi masing-masing.</p>
+  <!-- 6. TENTANG ALAT -->
+<section class="slide midnight" id="alat">
+  <p class="zone"><span>Dasar laut · 6000 m</span></p>
+  <h2>Tentang alat</h2>
+  <p class="lede">Alat ini dibangun di atas mikrokontroler ESP32. Berikut delapan komponen utamanya beserta fungsi masing-masing.</p>
 
-    <ol class="specimens">
-      <li class="spec" style="--c:#ff9e5e">
-        <span class="fishbox"><svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg></span>
-        <div><p class="spec-no">Komponen 1</p><h3>ESP32 Development Board</h3>
-        <p>Pusat pemrosesan. Membaca seluruh sensor, mengolah data, lalu mengirimkannya ke Blynk dan Supabase melalui Wi-Fi.</p></div>
-      </li>
-      <li class="spec" style="--c:#ffd166">
-        <span class="fishbox"><svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg></span>
-        <div><p class="spec-no">Komponen 2</p><h3>Sensor pH (PH-4502C)</h3>
-        <p>Mengukur tingkat keasaman air pada rentang pH 0 sampai 14. Terhubung ke GPIO 32.</p></div>
-      </li>
-      <li class="spec" style="--c:#7ff5c8">
-        <span class="fishbox"><svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg></span>
-        <div><p class="spec-no">Komponen 3</p><h3>Sensor TDS</h3>
-        <p>Mengukur konsentrasi nutrisi terlarut dalam air pada rentang 0 sampai 1000 ppm. Terhubung ke GPIO 35.</p></div>
-      </li>
-      <li class="spec" style="--c:#6be7ff">
-        <span class="fishbox"><svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg></span>
-        <div><p class="spec-no">Komponen 4</p><h3>Sensor Suhu DS18B20</h3>
-        <p>Mengukur suhu air. Pin data pada GPIO 4 dengan resistor pull-up 4,7 kΩ.</p></div>
-      </li>
-      <li class="spec" style="--c:#ff8ad4">
-        <span class="fishbox"><svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg></span>
-        <div><p class="spec-no">Komponen 5</p><h3>Sensor Ultrasonik HC-SR04</h3>
-        <p>Mengukur ketinggian permukaan air dengan gelombang ultrasonik. Pin TRIG pada GPIO 5 dan ECHO pada GPIO 18.</p></div>
-      </li>
-      <li class="spec" style="--c:#a78bfa">
-        <span class="fishbox"><svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg></span>
-        <div><p class="spec-no">Komponen 6</p><h3>Layar OLED 0,96"</h3>
-        <p>Menampilkan nilai sensor secara langsung pada alat. Terhubung melalui I2C (GPIO 21 dan 22).</p></div>
-      </li>
-      <li class="spec" style="--c:#9bd1ff">
-        <span class="fishbox"><svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg></span>
-        <div><p class="spec-no">Komponen 7</p><h3>LED RGB</h3>
-        <p>Indikator status: biru berarti offline, hijau berarti normal, merah berarti kritis. Terhubung ke GPIO 14, 27, dan 26.</p></div>
-      </li>
-      <li class="spec" style="--c:#ffb38a">
-        <span class="fishbox"><svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg></span>
-        <div><p class="spec-no">Komponen 8</p><h3>Active Buzzer 5V</h3>
-        <p>Membunyikan peringatan ketika terdapat parameter air yang berada di luar batas aman.</p></div>
-      </li>
-    </ol>
-  </section>
+  <ol class="specimens">
+    <li class="spec" style="--c:#e8863a">
+      <svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg>
+      <div><p class="spec-no">Komponen 1</p><h3>ESP32</h3>
+      <p>Pengendali utama. Membaca seluruh sensor, mengolah data, lalu mengirimkannya ke Blynk dan Supabase melalui WiFi.</p></div>
+    </li>
+    <li class="spec" style="--c:#c7d2dc">
+      <svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg>
+      <div><p class="spec-no">Komponen 2</p><h3>Sensor pH</h3>
+      <p>PH-4502C, mengukur tingkat keasaman air pada skala 0 sampai 14. Terhubung ke GPIO 32.</p></div>
+    </li>
+    <li class="spec" style="--c:#d9a441">
+      <svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg>
+      <div><p class="spec-no">Komponen 3</p><h3>Sensor TDS</h3>
+      <p>Mengukur kadar nutrisi terlarut dalam air, 0 sampai 1000 ppm. Terhubung ke GPIO 35.</p></div>
+    </li>
+    <li class="spec" style="--c:#5f9fb3">
+      <svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg>
+      <div><p class="spec-no">Komponen 4</p><h3>DS18B20</h3>
+      <p>Sensor suhu air. Pin data pada GPIO 4 dengan resistor pull-up 4,7 kΩ.</p></div>
+    </li>
+    <li class="spec" style="--c:#d9644f">
+      <svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg>
+      <div><p class="spec-no">Komponen 5</p><h3>HC-SR04</h3>
+      <p>Memancarkan gelombang ultrasonik ke permukaan air untuk mengetahui ketinggian air. Terhubung ke GPIO 5 dan 18.</p></div>
+    </li>
+    <li class="spec" style="--c:#86ad96">
+      <svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg>
+      <div><p class="spec-no">Komponen 6</p><h3>OLED 0,96"</h3>
+      <p>Layar kecil pada perangkat yang menampilkan data secara langsung tanpa koneksi internet. Terhubung ke GPIO 21 dan 22.</p></div>
+    </li>
+    <li class="spec" style="--c:#cf9b72">
+      <svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg>
+      <div><p class="spec-no">Komponen 7</p><h3>LED RGB</h3>
+      <p>Indikator status: biru berarti offline, hijau berarti aman, merah berarti kritis. Terhubung ke GPIO 14, 27, dan 26.</p></div>
+    </li>
+    <li class="spec" style="--c:#8fa9cc">
+      <svg class="fish" viewBox="0 0 140 80" aria-hidden="true"><use href="#fish"/></svg>
+      <div><p class="spec-no">Komponen 8</p><h3>Buzzer 5V</h3>
+      <p>Berbunyi apabila ada parameter air yang berada di luar batas aman.</p></div>
+    </li>
+  </ol>
+</section>
 
-  <!-- KEMBALI KE PERMUKAAN -->
+  <!-- 7. KEMBALI KE PERMUKAAN -->
   <section class="slide snap surface">
     <h2>Kembali ke permukaan?</h2>
     <p class="lede">Halaman ini tetap berjalan dan memperbarui data secara otomatis dari alat.</p>
-    <button class="swim" id="swimUp" type="button">Naik ke permukaan ↑</button>
-    <p class="colophon">ALPRO · Lena Amalia Agustin<br>Data bersumber dari Supabase, tabel “Alpro IoT”.</p>
+    <button class="swim" id="swimUp" type="button">Kembali ke atas ↑</button>
+    <p class="colophon">ALPRO · Lena Amalia Agustin · 2510910<br>Data bersumber dari Supabase, tabel “Alpro IoT”</p>
   </section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 </body>
 </html>

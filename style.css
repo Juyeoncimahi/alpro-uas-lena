@@ -34,8 +34,8 @@ button{font:inherit;color:inherit}
 .depth span{position:absolute;left:12px;top:-2px;writing-mode:vertical-rl;font:700 .68rem/1 var(--mono);letter-spacing:.14em;color:#fff;text-shadow:0 0 5px rgba(0,30,60,.7);white-space:nowrap}
 
 /* ===== slide ===== */
-.slide{position:relative;z-index:1;max-width:900px;margin:0;
-  padding:11vh clamp(1.2rem,5vw,3rem) 10vh clamp(4.5rem,12vw,10rem)}
+.slide{position:relative;z-index:1;max-width:860px;margin:0 auto;
+  padding:12vh 1.3rem 10vh 2.3rem}
 .snap{min-height:100vh;min-height:100svh;scroll-snap-align:start}
 .hero,.phslide{color:var(--navy)}
 
@@ -74,7 +74,8 @@ h2{margin-bottom:1.4rem}
 .conn.ok .dot{background:#0aa561} .conn.err .dot{background:#d9264f}
 
 /* ===== gelembung ===== */
-.bubble-field{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;padding-bottom:2rem}
+.bubble-field{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;padding-bottom:2rem;
+  justify-content:center;margin:0 auto;max-width:420px}
 .slot{display:grid;place-items:center;aspect-ratio:1}
 .slot[hidden]{display:none}
 .bubble{
@@ -94,17 +95,22 @@ h2{margin-bottom:1.4rem}
 .r-note{font-size:.62rem;opacity:.9;line-height:1.3}
 
 
-/* ===== komponen ===== */
+/* ===== Tentang alat (ikan) ===== */
 .midnight{color:#dff4ff}
-.specimens{list-style:none;margin:2.6rem 0 0;padding:0;display:flex;flex-direction:column;gap:2.6rem}
-.spec{display:flex;gap:1.2rem;align-items:flex-start;max-width:30rem;color:#e6f7ff}
-.spec:nth-child(even){margin-left:clamp(1rem,14vw,6rem)}
-.fish{flex:none;width:96px;height:56px;margin-top:.4rem;color:var(--c);filter:drop-shadow(0 0 12px var(--c)) drop-shadow(0 0 3px var(--c));animation:swim 7s ease-in-out infinite alternate}
-.spec:nth-child(2n) .fish{animation-duration:9s;animation-delay:-3s}
-@keyframes swim{from{transform:translateX(-6px) rotate(-3deg)}to{transform:translateX(8px) translateY(4px) rotate(3deg)}}
-.spec-no{margin:0 0 .3rem;font-weight:700;font-size:.74rem;color:var(--c)}
-.spec h3{font:800 1.25rem/1.1 var(--display);letter-spacing:-.03em;margin-bottom:.4rem}
-.spec p:last-child{margin:0;font-size:.85rem;opacity:.9}
+.specimens{
+  list-style:none;margin:2.2rem 0 0;padding:0;display:flex;flex-direction:column;gap:2.4rem;}
+.spec{display:flex;gap:1.1rem;align-items:flex-start;max-width:32rem;color:#e6f7ff;}
+.spec:nth-child(even){margin-left:clamp(.5rem,6vw,2.5rem)}
+.fish{flex:none;display:block;width:88px;height:auto;margin-top:.2rem;color:var(--c);
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.35));   /* bayangan netral, bukan glow */
+  animation:swim 5.5s ease-in-out infinite alternate;}
+.spec:nth-child(even) .fish{scale:-1 1}             /* ikan genap menghadap ke kanan */
+.spec:nth-child(2n) .fish{animation-duration:7s;animation-delay:-2.5s}
+@keyframes swim{from{transform:translateX(-5px) rotate(-2.5deg)}to{transform:translateX(7px) rotate(2.5deg)}}
+.spec-no{margin:0 0 .25rem;font-weight:700;font-size:.72rem;color:var(--c)}
+.spec h3{font:800 1.2rem/1.2 var(--display);letter-spacing:-.02em;margin:0 0 .35rem}
+.spec p:last-child{margin:0;font-size:.85rem;opacity:.92}
+@media (prefers-reduced-motion:reduce){.fish{animation:none}}
 
 /* ===== riwayat ===== */
 .abyss{color:#cfe9f7}
@@ -163,8 +169,7 @@ th{font-weight:400;opacity:.6}
 
 /* laptop: 4 gelembung sejajar */
 @media (min-width:900px){
-  #kondisi{max-width:1100px}
-  .bubble-field{grid-template-columns:repeat(4,158px);gap:1.4rem}
+  .bubble-field{grid-template-columns:repeat(4,158px);gap:1.4rem;max-width:none;justify-content:center}
 }
 
 /* HP: 2 atas 2 bawah, teks diperkecil supaya muat */
